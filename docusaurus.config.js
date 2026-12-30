@@ -136,7 +136,7 @@ const config = {
         style: 'dark',
         links: footerLinks,
         copyright: `Copyright © ${new Date().getFullYear()} Patricio Araneda G. | Programación en Python, Built with Docusaurus. <br />
-        <br /><img src="https://patricioaraneda.cl/public/images/cc-by-nc-sa.png" alt="CC-BY-SA 4.0" width="120" />`,
+        <br /><img src="/python/img/cc-by-nc-sa.png" alt="CC-BY-SA 4.0" width="120" />`,
       },
       prism: {
         theme: prismThemes.github,
@@ -144,12 +144,38 @@ const config = {
         additionalLanguages: ['r', 'python', 'javascript', 'bash'],
       },
     }),
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {
+        src: '/python/mini-coi.js',
+        scope: '/python/',
+      },
+    },
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'module',
+        src: 'https://pyscript.net/releases/2026.7.3/core.js',
+      },
+    },
+  ],
   stylesheets: [
     {
       href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
       type: 'text/css',
       integrity:
         'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
+      crossorigin: 'anonymous',
+    },
+    {
+      href: 'https://patricioaraneda.cl/public/css/docusaurus/estilos.css',
+      type: 'text/css',
+      crossorigin: 'anonymous',
+    },
+    {
+      href: 'https://pyscript.net/releases/2026.7.3/core.css',
+      type: 'text/css',
       crossorigin: 'anonymous',
     },
   ],

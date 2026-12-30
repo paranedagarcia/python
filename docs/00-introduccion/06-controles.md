@@ -25,7 +25,7 @@ Es el bloque fundamental. Evalúa una condición matemática o lógica. Si la co
 
 #### Ejemplo de `if`:
 
-```python showLineNumbers
+```python run
 edad = 20
 
 # Evaluamos si la edad es mayor o igual a 18
@@ -43,7 +43,7 @@ No siempre queremos que el programa simplemente ignore una condición falsa; a v
 
 #### Ejemplo de `if + else`:
 
-```python showLineNumbers
+```python run
 temperatura = 15
 
 if temperatura > 25:
@@ -62,7 +62,7 @@ La declaración `elif` (De lo contrario, si...)
 
 #### Ejemplo de estructura completa (`if + elif + else`):
 
-```python showLineNumbers
+```python run
 calificacion = 82
 
 if calificacion >= 90:
@@ -82,7 +82,7 @@ else:
 
 Aquí tienes un script interactivo que puedes correr para ver cómo interactúan las tres palabras clave dependiendo de lo que el usuario decida ingresar:
 
-```python showLineNumbers
+```python run
 # Capturamos un dato numérico del usuario
 edad_usuario = int(input("Por favor, ingresa tu edad en años: "))
 
@@ -124,7 +124,7 @@ Si la condición de tu while nunca se vuelve falsa, el programa se quedará atra
 
 #### Ejemplo clásico: Contador progresivo
 
-```python showLineNumbers title="Contador progresivo"
+```python run title="Contador progresivo"
 contador = 1
 
 # El ciclo continuará ejecutándose mientras contador sea menor o igual a 5
@@ -139,7 +139,7 @@ print("Bucle while finalizado.\n")
 
 El bucle while es ideal cuando no sabes de antemano cuántas vueltas dará el ciclo, ya que depende de factores externos (como lo que haga el usuario).
 
-```python showLineNumbers title="Validación de contraseñas"
+```python run title="Validación de contraseñas"
 password_correcto = "python123"
 intento = ""
 
@@ -162,7 +162,7 @@ Es la opción predilecta cuando sabes exactamente cuántas veces se va a ejecuta
 
 #### Ejemplo recorriendo una lista:
 
-```python showLineNumbers title="Recorriendo una lista"
+```python run title="Recorriendo una lista"
 lenguajes = ["Python", "JavaScript", "C++", "Java"]
 
 # 'lenguaje' es una variable temporal que toma el valor de cada elemento en cada vuelta
@@ -174,7 +174,7 @@ for lenguaje in lenguajes:
 
 Si necesitas repetir un código un número específico de veces, Python te da la función range(inicio, fin), que genera una secuencia matemática de números. Recuerda que el límite final nunca se incluye.
 
-```python showLineNumbers title="Recorriendo una lista con un rango"
+```python run title="Recorriendo una lista con un rango"
 # Genera números del 1 al 4 (el 5 queda excluido)
 for i in range(1, 5):
     print(f"Procesando elemento {i}...")
@@ -187,7 +187,7 @@ Control avanzado de bucles. Independientemente de si usas while o for, existen d
 **break**: Interrumpe el ciclo por completo de forma prematura.
 
 **continue**: Salta el resto del código de la vuelta actual y pasa directamente a la siguiente iteración.
-```python showLineNumbers title="Combinando todo"
+```python run title="Combinando todo"
 print("\n--- Buscando un número específico ---")
 numeros = [10, 23, 45, 99, 12, 70]
 
@@ -214,7 +214,7 @@ for n in numeros:
 
 ## **EJERCICIOS**
 
-```python showLineNumbers
+```python run
 # detecta similitudes en listas
 """
 Ana_peliculas = ["tiburon", "star wars", "fever", "olivia", "poltergeist", "kung fu panda", "minions", "everest", "titanic", "terremoto", "7 almas", "el padrino", "cadena perpetua", "el viaje de chihiro", "la vida es bella"]

@@ -25,7 +25,7 @@ Toda función se compone de los siguientes elementos esenciales:
 
 - `return`: opcional si devuelve un resultado
 
-```pyhton showLineNumbers
+```pyhton run
 # creación de función que retorna el valor de un numero al cuadrado
 def numero_cuadrado(numero):
     cuadrado = numero * numero
