@@ -10,7 +10,7 @@ sidebar_label: "🔃 Funciones"
 
 Las funciones son bloques de código reutilizables que realizan una tarea específica. Nos ayudan a organizar nuestro código, hacerlo más legible y evitar repetir código.
 
-### Anatomía de una función
+## **Anatomía de una función**
 
 Toda función se compone de los siguientes elementos esenciales:
 - `def`: como comando de definición de función
@@ -276,7 +276,7 @@ for valorpeso in (234500, 278900, 275600, 329800):
     print(f"{valorpeso} pesos son {conversion(valorpeso):.2f} dólares")
 ```
 
-### Argumentos Posicionales vs. Argumentos por Nombre (Keyword Arguments)
+### Argumentos Posicionales
 
 Es fundamental entender cómo se pasan los valores a las funciones. En Python, hay dos formas principales:
 
@@ -360,7 +360,7 @@ Python leerá los argumentos en el orden en que se proporcionan: primero asignar
 
 Puedes ver un ejemplo de esto en la celda de código con la función describir_coche en la sección de 'Argumentos por Nombre'. En esa celda, la línea describir_coche("BMW", "Serie 3", año=2023) es un ejemplo válido de combinación, mientras que la línea comentada # describir_coche(año=2023, "BMW", "Serie 3") muestra el error que se produciría.
 
-### Funciones que devuelven Múltiples Valores
+### Retorno de Múltiples Valores
 
 En Python, una función puede devolver más de un valor a la vez. Cuando haces esto, los valores se agrupan automáticamente en una **tupla**.
 
@@ -396,9 +396,9 @@ Como puedes ver, la función `obtener_info_calculo` devuelve tres valores: el cu
 
 
 
-## Ejercicios
+## **Ejercicios**
 
-### (A):
+
 Crea un notebook (.ipynb) que contenga las 4 funciones que se mencionan abajo, con las siguientes características:
 
 #### 1. Función sin argumentos
@@ -492,14 +492,13 @@ Para probar estas funciones, se puede utilizar el siguiente bloque de código:
 
 **Nota sobre los Docstrings:** Es una convención en Python insertar estas cadenas de texto inmediatamente después de la línea `def`. Sirven para que herramientas como `help()` muestren la ayuda de la función al usuario.
 
----
-### (B):
+
 Crea una funcion 'limpiar_rut' que acepte un 'texto' y devuelva un rut limpio:
 - **ingrese:** limpiar_rut(' 10. 789 . 300-k')
 - **devuelve:** '10789300-K'
 
----
-## **Argumentos \*args y \**kwargs**
+
+## **Argumentos variables**
 
 Los argumentos variables en Python (**`*args`** y **`**kwargs`**) son mecanismos que permiten a una función aceptar un número indeterminado o flexible de argumentos al momento de ser invocada. 
 

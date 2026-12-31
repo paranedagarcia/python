@@ -19,7 +19,7 @@ Las **funciones lambda** en Python son pequeñas funciones anónimas, es decir, 
 ### Ejemplo Básico de una Función Lambda
 
 
-```python showLineNumbers
+```python run title="Lambda"
 # Una función normal para sumar dos números
 def sumar_normal(a, b):
     return a + b
@@ -47,7 +47,7 @@ Aquí es donde las funciones `lambda` realmente brillan, ya que nos permiten pas
 `filter(funcion, iterable)` construye un iterador a partir de elementos de un `iterable` para los que `funcion` devuelve verdadero.
 
 
-```python showLineNumbers
+```python run title="Uso de filter()"
 numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 # Usando una función normal para filtrar números pares
@@ -67,7 +67,7 @@ print(f"Números pares (lambda): {pares_lambda}")
 `map(funcion, iterable)` aplica `funcion` a cada elemento de un `iterable` y devuelve un iterador con los resultados.
 
 
-```python showLineNumbers
+```python run title="Uso de map()"
 numeros = [1, 2, 3, 4, 5]
 
 # Usando una función normal para obtener el cuadrado de cada número
@@ -82,12 +82,42 @@ cuadrados_lambda = list(map(lambda num: num ** 2, numeros))
 print(f"Cuadrados (lambda): {cuadrados_lambda}")
 ```
 
+Entre los dos métodos, **la eficiencia es prácticamente idéntica** (empate técnico).
+
+**1. `def` + `map` vs. `lambda` + `map`**
+
+* **Mismo rendimiento por elemento:** en CPython, tanto `def` como `lambda` generan el mismo tipo de objeto función y el mismo *bytecode* para `num ** 2`. En cada elemento de la lista, `map()` paga exactamente el mismo costo por llamar a una función de Python.
+
+* **Diferencia mínima:** si esa línea se ejecutara repetidamente dentro de otro bucle, `def` definida fuera evitaría recrear el objeto función `lambda` en cada vuelta. Fuera de ese caso, la diferencia es imperceptible.
+
+* **Diferencia práctica:** `def` es más fácil de depurar (en los errores aparece `cuadrado` en lugar de `<lambda>`) y se puede reutilizar; `lambda` es solo una forma más corta para usos puntuales.
+
+**2. El método realmente más eficiente en Python puro**
+
+Si se busca mayor eficiencia para este cálculo, lo más rápido e idiomático en Python es usar una **comprensión de listas**:
+
+```python
+cuadrados = [num ** 2 for num in numeros]
+```
+
+**¿Por qué es más rápida?**
+
+Porque evalúa `num ** 2` directamente dentro del bucle en C de la comprensión, evitando la sobrecarga (*overhead*) de invocar una función de Python en cada iteración (algo que tanto `def` como `lambda` obligan a hacer).
+
+**Resumiendo**
+
+* **Listas pequeñas o medianas (Python estándar):** `[num ** 2 for num in numeros]` — más rápida y legible.
+
+* **¿Cuándo conviene `map()`?** Principalmente cuando le pasas una función nativa implementada en C sin envolverla en una `lambda` (por ejemplo, `list(map(str, numeros))` o `list(map(abs, numeros))`), o cuando solo necesitas iterar de forma perezosa sin crear la lista con `list()`.
+
+* **Volúmenes grandes de números (cientos de miles o millones):** usar `NumPy` (`arr ** 2`), que vectoriza la operación en C y es órdenes de magnitud más rápida.
+
 #### 3. `sorted()`
 
 `sorted(iterable, key=funcion)` devuelve una nueva lista ordenada a partir de los elementos del `iterable`. El argumento `key` acepta una función para personalizar el criterio de ordenación.
 
 
-```python showLineNumbers
+```python run title="Sorted()"
 palabras = ["Python", "es", "un", "lenguaje", "genial"]
 
 # Ordenar por la longitud de la palabra usando una función lambda
@@ -103,7 +133,7 @@ estudiantes = [
 
 # Ordenar la lista de estudiantes por edad usando una función lambda
 estudiantes_ordenados_por_edad = sorted(estudiantes, key=lambda estudiante: estudiante['edad'])
-print(f"Estudiantes ordenados por edad: {estudiantes_ordenados_por_edad}")
+print(f"\nEstudiantes ordenados por edad: {estudiantes_ordenados_por_edad}")
 ```
 
 ### Cuándo Usar y Cuándo No Usar Lambda
@@ -136,7 +166,7 @@ La estructura fundamental combina la definición "sobre la marcha" de una funci�
 En Python 3, `map()` devuelve un **iterador** (u objeto map) en lugar de una lista física. Esto ahorra memoria al no procesar todos los elementos simultáneamente. Para obtener una lista final con los resultados, es necesario envolver la llamada en el constructor **`list()`**.
 
 **Ejemplo de elevar al cuadrado:**
-```python showLineNumbers
+```python run
 numeros =
 # Aplica la lambda a cada número y convierte el iterador resultante en lista
 cuadrados = list(map(lambda n: n ** 2, numeros))
@@ -148,12 +178,21 @@ cuadrados = list(map(lambda n: n ** 2, numeros))
 La función `map()` puede aceptar más de un iterable. En este caso, la función lambda debe recibir tantos argumentos como listas se proporcionen, procesándolas en paralelo. Si las listas tienen longitudes diferentes, `map()` se detiene cuando se agota la lista más corta.
 
 **Ejemplo con dos listas:**
-```python showLineNumbers
-list1 =
-list2 =
+```python run title="Múltiples listas"
+list1 = [1, 2, 3, 4, 5]
+list2 = [1, 8, 6, 2, 8]
 # Suma elementos correspondientes de ambas listas
 sumas = list(map(lambda x, y: x + y, list1, list2))
 # Resultado:
+print(sumas)
+
+# variante longitud
+list1 = [1, 2, 3, 5]
+list2 = [1, 8, 6, 2, 0]
+# Suma elementos correspondientes de ambas listas
+sumacorta = list(map(lambda x, y: x + y, list1, list2))
+# Resultado:
+print(sumacorta)
 ```
 
 
