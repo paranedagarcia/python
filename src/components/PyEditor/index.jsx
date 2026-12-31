@@ -162,7 +162,7 @@ export default function PyEditor({
   }
 
   const runtimeLabel =
-    runtime === 'mpy' ? 'MicroPython' : 'Python 3 · Pyodide';
+    runtime === 'mpy' ? 'MicroPython' : 'Python 3';
 
   return (
     <div className={styles.wrapper}>

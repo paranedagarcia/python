@@ -21,7 +21,7 @@ Toda función se compone de los siguientes elementos esenciales:
 
 - `:`: indica el inicio del bloque de función
 
-- Bloque de codigo de la función
+- Bloque de código de la función
 
 - `return`: opcional si devuelve un resultado
 
@@ -58,7 +58,7 @@ Por tanto no tienen valor fuera de la función.
 Python viene con muchas funciones ya listas para usar. Algunas de las más comunes y básicas.
 
 
-```python showLineNumbers
+```python run title="Print"
 # Función: print()
 # Uso: Muestra un mensaje o el valor de una variable en la consola.
 # Parámetros: Puede recibir cero o más argumentos (valores a mostrar).
@@ -71,6 +71,9 @@ print("Mi nombre es", nombre) # Con una variable
 edad = 30
 print("Tengo", edad, "años.") # Con múltiples variables y texto
 
+```
+
+```python run title="len"
 # Función: len()
 # Uso: Devuelve la longitud (cantidad de elementos) de un objeto.
 # Parámetros: Recibe un único argumento, que debe ser un objeto con longitud (como una cadena, lista o tupla).
@@ -83,6 +86,9 @@ lista_numeros = [1, 2, 3, 4, 5]
 longitud_lista = len(lista_numeros)
 print(f"La longitud de la lista es: {longitud_lista}")
 
+```
+
+```python run title="type"
 # Función: type()
 # Uso: Devuelve el tipo de un objeto.
 # Parámetros: Recibe un único argumento (el objeto del que quieres saber el tipo).
@@ -96,7 +102,9 @@ print(f"El tipo de '{texto}' es: {type(texto)}")
 es_verdad = True
 print(f"El tipo de {es_verdad} es: {type(es_verdad)}")
 
+```
 
+```python run title="input"
 # Función: input()
 # Uso: Permite al usuario introducir datos a través de la consola.
 # Parámetros: Opcionalmente, recibe un mensaje (string) que se muestra al usuario antes de que introduzca el dato.
@@ -116,7 +124,7 @@ Ahora, aunque existen muchas funciones dentro de Python así como de cualquier o
 
 Estas funciones realizan acciones únicas ( una o varias) sin requerir información adicional, o interacción alguna con el usuario. 
 
-```python showLineNumbers
+```python run title="Sin parámetros o valor de retorno"
 # Función sin parámetros y sin valor de retorno
 # Uso: Realiza una acción simple sin necesidad de información externa ni devolver un resultado específico.
 
@@ -132,9 +140,8 @@ def saludar():
 saludar()
 ```
 
----
 
-```python showLineNumbers
+```python run title="Con un parámetro y sin retorno"
 # Función con un parámetro y sin valor de retorno
 # Uso: Realiza una acción utilizando un valor que le pasamos.
 # Parámetros: `nombre` es el parámetro que la función espera recibir.
@@ -156,10 +163,8 @@ saludar_a_persona("Carlos")
 saludar_a_persona("Maria")
 ```
 
----
 
-
-```python showLineNumbers
+```python run title="Función con parámetro y valor de retorno"
 # Función con un parámetro y con valor de retorno
 # Uso: Calcula un resultado y lo 'devuelve' para que podamos usarlo fuera de la función.
 # La palabra clave `return` se usa para devolver un valor.
@@ -181,8 +186,8 @@ print(f"El doble de 15 es: {duplicar_numero(15)}")
 Múltiples parámetros y características avanzadas
 
 
-```python showLineNumbers
-# Función con múltiples parámetros
+```python run title="Función con múltiples parámetros"
+# 
 # Uso: Requiere varios valores para realizar su tarea.
 # Parámetros: `num1` y `num2` son los dos números que la función sumará.
 
@@ -197,11 +202,11 @@ resultado_otra_suma = sumar_numeros(-3, 8)
 print(f"La suma de -3 y 8 es: {resultado_otra_suma}")
 ```
 
----
 
 
-```python showLineNumbers
-# Función con parámetros por defecto
+
+```python run title="Función con parámetros por defecto"
+# 
 # Uso: Algunos parámetros pueden tener un valor predefinido. 
 # Si no se proporciona un valor al llamar la función, se usa el predeterminado.
 # Parámetros: `mensaje` tiene un valor por defecto 'Hola'. `veces` tiene un valor por defecto 1.
@@ -220,11 +225,10 @@ saludar_personalizado("Buenos días", "Elena") # -> Buenos días, Elena!
 saludar_personalizado("Adiós", "Pedro", 3) # -> Adiós, Pedro! (3 veces)
 ```
 
----
 
 
-```python showLineNumbers
-# Función con argumentos variables (*args y **kwargs)
+```python run title="Función con argumentos variables"
+# Argumentos variables (*args y **kwargs)
 # Uso: Cuando no sabes cuántos argumentos vas a pasar a la función.
 # *args: Recopila un número variable de argumentos posicionales en una tupla.
 # **kwargs: Recopila un número variable de argumentos con palabras clave en un diccionario.
@@ -239,13 +243,12 @@ print("\n---\n")
 mostrar_argumentos("Solo fijo", "otro", nombre="Juan")
 ```
 
----
 
 
-```python showLineNumbers
-# Función con Type Hints (Sugerencias de Tipo)
-# Uso: Mejora la legibilidad del código y ayuda a herramientas de desarrollo a 
-# detectar errores antes de ejecutar el programa.
+```python run title="Función con Type Hints"
+#  (Sugerencias de Tipo)
+# Uso: Mejora la legibilidad del código y ayuda a herramientas de desarrollo 
+# a detectar errores antes de ejecutar el programa.
 # Nota: Son solo sugerencias, Python no las "obliga" en tiempo de ejecución.
 
 def multiplicar(a: int, b: int) -> int:
@@ -255,10 +258,13 @@ def multiplicar(a: int, b: int) -> int:
 resultado_mult = multiplicar(4, 5)
 print(f"4 * 5 = {resultado_mult}")
 
-# Puedes pasar tipos incorrectos, pero las herramientas de análisis de código te advertirían
-# resultado_incorrecto = multiplicar("hola", 2) # Esto generaría un error de tipo en tiempo de ejecución
+# Puedes pasar tipos incorrectos, pero las herramientas 
+# de análisis de código te advertirían
+# resultado_incorrecto = multiplicar("hola", 2) 
+# Esto generaría un error de tipo en tiempo de ejecución
 ```
-```python showLineNumbers
+
+```python run title="Varios valores"
 def conversion(valor):
     """ calcula la conversion de una moneda a otra pesos a dolares"""
     valor_fijo = 890
@@ -269,15 +275,6 @@ def conversion(valor):
 for valorpeso in (234500, 278900, 275600, 329800):
     print(f"{valorpeso} pesos son {conversion(valorpeso):.2f} dólares")
 ```
-```raw
---salida:
-234500 pesos son 263.48 dólares
-278900 pesos son 313.37 dólares
-275600 pesos son 309.66 dólares
-329800 pesos son 370.56 dólares
-```
-
----
 
 ### Argumentos Posicionales vs. Argumentos por Nombre (Keyword Arguments)
 
@@ -292,8 +289,8 @@ Son los argumentos que se pasan a una función basándose en su **posición** u 
 *   Son la forma más común y sencilla de pasar argumentos.
 
 
-```python showLineNumbers
-# Ejemplo de argumentos posicionales
+```python run title="Argumentos posicionales"
+# 
 def describir_persona(nombre, edad, ciudad):
     print(f"Me llamo {nombre}, tengo {edad} años y vivo en {ciudad}.")
 
@@ -301,7 +298,8 @@ def describir_persona(nombre, edad, ciudad):
 describir_persona("Juan", 30, "Madrid")
 
 # Si cambiamos el orden, el significado cambia
-describir_persona(30, "Juan", "Madrid") # ¡Esto no tiene sentido! Edad es 30, nombre es 'Juan'.
+describir_persona(30, "Juan", "Madrid") 
+# ¡Esto no tiene sentido! Edad es 30, nombre es 'Juan'.
 ```
 
 #### Argumentos por Nombre (Keyword Arguments)
@@ -314,30 +312,36 @@ Son argumentos que se pasan a una función identificándolos por el **nombre de 
 *   Permiten omitir parámetros que tienen valores por defecto si no se quiere cambiar su valor predefinido.
 
 
-```python showLineNumbers
-# Ejemplo de argumentos por nombre
+```python run title="Argumentos por nombre"
+#  
 def describir_coche(marca, modelo, año, color="rojo"):
     print(f"Este coche es un {marca} {modelo}, del año {año}, de color {color}.")
 
 # Los argumentos se pasan por su nombre, el orden no importa
-describir_coche(año=2020, marca="Toyota", modelo="Corolla") # color toma el valor por defecto 'rojo'
-describir_coche(modelo="Focus", color="azul", marca="Ford", año=2022) # Orden diferente, mismo resultado
+# # color toma el valor por defecto 'rojo'
+describir_coche(año=2020, marca="Toyota", modelo="Corolla") 
+# Orden diferente, mismo resultado
+describir_coche(modelo="Focus", color="azul", marca="Ford", año=2022) 
 
 # Combinando ambos: los posicionales deben ir primero
-describir_coche("BMW", "Serie 3", año=2023) # 'BMW' y 'Serie 3' son posicionales, 'año' es por nombre.
+# 'BMW' y 'Serie 3' son posicionales, 'año' es por nombre.
+describir_coche("BMW", "Serie 3", año=2023) 
 
 # Esto sería un error: un argumento por nombre antes de un posicional
-# describir_coche(año=2023, "BMW", "Serie 3") # -> SyntaxError: positional argument follows keyword argument
+# describir_coche(año=2023, "BMW", "Serie 3") 
+# # -> SyntaxError: positional argument follows keyword argument
 ```
 
 ### Argumentos arbitrarios
 
 En situaciones donde se desconoce a priori el numero exacto de parametros se establece el último parámetro con nombre precedido por (*).
 
-```python
+```python run title="Argumentos arbitrarios"
 def media(*valores):
     """ Calcula la media de una serie de un numero arbitrario de valores """
     return float(sum(valores)) / len(valores)
+
+print(f"El promedio de loa valores es:{media(12,20,15,10)}")
 ```
 
 #### En Resumen:
@@ -361,8 +365,8 @@ Puedes ver un ejemplo de esto en la celda de código con la función describir_c
 En Python, una función puede devolver más de un valor a la vez. Cuando haces esto, los valores se agrupan automáticamente en una **tupla**.
 
 
-```python showLineNumbers
-# Ejemplo de función que devuelve múltiples valores
+```python run title="Retorna múltiples valores"
+# Ejemplo de función que 
 def obtener_info_calculo(numero):
     cuadrado = numero ** 2
     cubo = numero ** 3
@@ -378,12 +382,14 @@ print(f"  Cuadrado: {cuad}")
 print(f"  Cubo: {cub}")
 print(f"  Es par: {par}")
 
-print("\n---\n")
+print("\n")
 
 # También puedes capturar el resultado como una tupla única
 resultados_tupla = obtener_info_calculo(5)
 print(f"Resultados para 5 (como tupla): {resultados_tupla}")
 print(f"  El cuadrado es: {resultados_tupla[0]}") # Accediendo por índice
+print(f"  El cubo es: {resultados_tupla[1]}")
+print(f"  Es par: {resultados_tupla[2]}")
 ```
 
 Como puedes ver, la función `obtener_info_calculo` devuelve tres valores: el cuadrado, el cubo y si el número es par. Luego, puedes asignar estos tres valores a tres variables diferentes en una sola línea (`cuad, cub, par = ...`). Esto se llama **desempaquetado de tuplas** y es una característica muy útil de Python.
@@ -398,7 +404,7 @@ Crea un notebook (.ipynb) que contenga las 4 funciones que se mencionan abajo, c
 #### 1. Función sin argumentos
 Esta función no requiere información externa para realizar su tarea. En Python, aunque no reciba parámetros, es obligatorio incluir los paréntesis en su definición y llamada.
 
-```python showLineNumbers
+```python run title="Ejercicio 1 - Función sin argumentos"
 def mostrar_mensaje():
     """
     Muestra un mensaje de bienvenida al sistema.
@@ -411,7 +417,7 @@ def mostrar_mensaje():
 #### 2. Función con argumentos (sin retorno explícito)
 Las funciones pueden aceptar **parámetros**, que son nombres que actúan como variables locales dentro de la función y reciben los valores (**argumentos**) al ser llamadas.
 
-```python showLineNumbers
+```python run title="Ejercicio 2 - Función con argumentos"
 def saludar():
     """
     Imprime un saludo personalizado para el estudiante
@@ -425,7 +431,7 @@ def saludar():
 #### 3. Función con argumentos y un resultado de retorno
 Para que una función envíe un dato de vuelta al programa principal, se utiliza la palabra clave **`return`**. Una vez que se ejecuta un `return`, la función termina inmediatamente.
 
-```python showLineNumbers
+```python run title="Ejercicio 3 - Función con argumentos y retorno"
 def calcular_cuadrado():
     """
     Calcula el cuadrado de un número dado.
@@ -452,7 +458,7 @@ def perimetro():
 #### 4. Función con argumentos y múltiples resultados
 En Python, una función puede devolver más de un valor separándolos por comas en la sentencia `return`. Técnicamente, Python empaqueta estos valores en una **tupla** que luego puede ser desempaquetada por el usuario.
 
-```python showLineNumbers
+```python run title="Ejercicio 4 - Múltiples resultados"
 def obtener_estadisticas_basicas():
     """
     Calcula la suma y el producto de dos números.
@@ -470,7 +476,7 @@ def obtener_estadisticas_basicas():
 #### Ejemplo de uso de las funciones
 Para probar estas funciones, se puede utilizar el siguiente bloque de código:
 
-```python showLineNumbers
+```python run
 # 1. Llamada a función sin argumentos
 
 
@@ -505,7 +511,7 @@ Los argumentos variables en Python (**`*args`** y **`**kwargs`**) son mecanismos
 * **Funcionamiento interno**: Si no se envían argumentos adicionales, la tupla resultante estará vacía.
 
 #### Ejemplo de uso de `*args`:
-```python showLineNumbers
+```python run
 def sumar_numeros(*args):
     # 'args' se recibe internamente como una tupla (1, 2, 3, 4)
     return sum(args)
@@ -521,7 +527,7 @@ print(sumar_numeros(1, 2, 3, 4))  # Salida: 10
 * **Funcionamiento interno**: Las claves del diccionario corresponden a los nombres de los argumentos pasados en la llamada y los valores a sus respectivos datos.
 
 #### Ejemplo de uso de `**kwargs`:
-```python showLineNumbers
+```python run
 def mostrar_perfil(**kwargs):
     # 'kwargs' se recibe como un diccionario {'nombre': 'Ana', 'edad': 25}
     for clave, valor in kwargs.items():
@@ -538,7 +544,7 @@ Los operadores `*` y `**` no solo se usan en la definición de la función, sino
 * **`*colección`**: Desempaqueta los elementos de una lista, tupla o iterable y los envía como argumentos posicionales individuales.
 * **`**diccionario`**: Desempaqueta los pares clave-valor de un diccionario y los envía como argumentos de palabra clave.
 
-```python showLineNumbers
+```python run
 def calcular_volumen(largo, ancho, alto):
     return largo * ancho * alto
 
@@ -561,7 +567,7 @@ Cuando se combinan diferentes tipos de parámetros en la firma de una misma func
 3. **Parámetros con valores por defecto / Keyword-only** (ej. `c=10` o parámetros tras un `*`).
 4. **`**kwargs`** (captura de argumentos de palabra clave adicionales, siempre al final).
 
-```python showLineNumbers
+```python run
 def funcion_mixta(a, b, *args, opcion=True, **kwargs):
     print(a, b)
     print(args)

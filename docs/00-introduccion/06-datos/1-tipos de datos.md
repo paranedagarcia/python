@@ -4,12 +4,16 @@ title: "Datos y estructuras"
 sidebar_label: "🖥️ Datos y estructuras"
 ---
 
-<script type="text/javascript">
-await pyodide.loadPackage("pytz")
-</script>
 :::info[🖥️ Código:]
 [![](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1S3lUwphZRBF6mobRPb_fym7AZ2AbNjcB)
 :::
+
+<PyEditor
+  env="datos"
+  packages={['pandas', 'pytz']}
+  setup
+  code={`import pandas as pd\nimport pytz`}
+/>
 
 En Python, los datos se representan mediante **objetos**, y los nombres (lo que usualmente llamamos variables) son simplemente **etiquetas** que hacen referencia a estos objetos en la memoria,.
 
@@ -102,8 +106,9 @@ Manejo de fechas y horas en Python
 
 Python ofrece el módulo **datetime** para trabajar con fechas y horas.
 
-```python run
+```python run packages="pytz"
 from datetime import datetime, date, time, timedelta
+import pytz
 
 # Ejemplo 1: Obtener la fecha y hora actual
 ahora = datetime.now()
@@ -170,7 +175,7 @@ else:
 | **`complex`** | Basado en `float` | No soportan comparaciones de orden (ej. `<` o `>`). |
 
 **Ejemplos de código:**
-```python run
+```python run title="Integer"
 print('--- Python Data Types Example ---')
 
 # 1. Numeric Types: int, float, complex
@@ -180,14 +185,14 @@ print(f"Integer: {int_var}, Type: {type(int_var)}")
 ```
 Float
 
-```python run
+```python run title="Float"
 # Float
 float_var = 10.5
 print(f"Float: {float_var}, Type: {type(float_var)}")
 ```
 Complejo
 
-```python run
+```python run  title="Complex"
 # Complejo (opcional, menos comun para iniciados)
 complex_var = 1 + 2j
 print(f"Complex: {complex_var}, Type: {type(complex_var)}")
@@ -196,7 +201,7 @@ print('\n')
 ```
 Boolean
 
-```python run
+```python run title="Boolean"
 # 2. Boolean Type: bool
 bool_true = True
 bool_false = False
@@ -207,35 +212,39 @@ print('\n')
 ```
 
 Tipos de secuencia: str, list, tuple
-```python run
+```python run title="String"
 # String
 str_var = "Hello Python!"
 print(f"String: '{str_var}', Type: {type(str_var)}")
 ```
+
 List (mutable ordenada secuencia)
-```python run
+```python run title="List"
 # 
 list_var = [1, 2, 'three', 4.0]
 print(f"List: {list_var}, Type: {type(list_var)}")
 ```
+
 Tupla (immutable ordenda secuencia)
-```python run
+```python run title="Tuple"
 # 
 tuple_var = (10, 20, 'thirty')
 print(f"Tuple: {tuple_var}, Type: {type(tuple_var)}")
 
 print('\n')
 ```
+
 Set Type: set (coleccion desordenada de itemes únicos)
-```python run
+```python run title="Set"
 # 
 set_var = {1, 2, 3, 2, 1}
 print(f"Set: {set_var}, Type: {type(set_var)}")
 
 print('\n')
 ```
+
 Mapa: dict (coleccion desordenada de pares clave-valor)
-```python run
+```python run title="Map"
 #
 dict_var = {'name': 'Alice', 'age': 30, 'city': 'New York'}
 print(f"Dictionary: {dict_var}, Type: {type(dict_var)}")
@@ -261,7 +270,7 @@ Además, tanto las listas como los conjuntos son mutables, lo que significa que 
 
 Las **matrices** en Python suelen representarse como listas de listas, ya que Python no tiene un tipo de dato específico para matrices en su núcleo. Sin embargo, existen librerías como `numpy` que facilitan el trabajo con matrices.
 
-```python run
+```python run packages="numpy"  title="Matrices o arreglos"
 import numpy as np
 
 # Ejemplo 1: Crear una matriz 2x2 como lista de listas
@@ -319,7 +328,7 @@ Un diccionario en Python es una estructura de datos que almacena pares de clave-
 
 Permite acceder, modificar y eliminar valores asociados a una clave única.
 
-```python run
+```python run title="Diccionario"
 # Crear un diccionario simple y acceder a un valor
 persona = {"nombre": "Carlos", "edad": 32, "ciudad": "Madrid"}
 print("Ejemplo 1:", persona["nombre"])  # Salida: Carlos
@@ -335,7 +344,7 @@ for clave, valor in persona.items():
 ```
 
 Ejemplo 1: Crear un diccionario y acceder a valores
-```python run
+```python run title="Creación de un diccionario"
 # 
 dic = {"a": 1, "b": 2, "c": 3}
 print("Ejemplo 1:", dic["a"])  # Salida: 1

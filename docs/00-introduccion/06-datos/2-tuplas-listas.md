@@ -339,9 +339,9 @@ except TypeError as e:
 
 Este ejemplo ilustra cómo las tuplas, al ser inmutables y, por ende, hashable, encajan perfectamente en la definición de lo que un conjunto requiere para sus elementos. La lista, al ser mutable, no puede ofrecer esa garantía de estabilidad de hash, y por eso Python nos impide añadirla directamente a un conjunto.
 
-**EJERCICIOS:**
+## **Ejercicios**
 
-```python showLineNumbers
+```python run title="Ejercicio 1 - Manejo de string"
 """
 1.a Crea una interacción (chat) donde pregunte por el nombre de usuario y devuelva un saludo con el nombre
 1.b asegura eliminar los espacios sobrantes
@@ -350,7 +350,7 @@ Este ejemplo ilustra cómo las tuplas, al ser inmutables y, por ende, hashable, 
 """
 ```
 
-```python showLineNumbers
+```python run title="Ejercicio 2 - Operaciones"
 # Parte A.
 """
 Crea una conversación (chat) donde:
