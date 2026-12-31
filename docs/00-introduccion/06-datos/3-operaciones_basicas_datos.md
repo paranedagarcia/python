@@ -9,13 +9,18 @@ description: "Operaciones con listas y tuplas"
 [![](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1R83n85Op0KIiHPHd3upBqSJ9bru45lcn)
 :::
 
+<PyEditor
+  env="datos"
+  setup
+/>
+
 ## Listas (Arrays o Arreglos)
 
 Una **lista** es una colección ordenada de elementos. Piensa en ella como una fila de estantes donde cada estante contiene algo y tiene un número de posición (índice) que empieza en 0.
 
-
-```python showLineNumbers
-# Crear una lista de números
+Crear una lista de números
+```python run env="datos"
+# 
 precios = [10.50, 20.00, 5.75, 15.20]
 
 # Mostrar la lista
@@ -26,9 +31,9 @@ print("Nuestra lista de precios:", precios)
 
 Para acceder a un elemento, usamos su índice. Recuerda que el primer elemento está en el índice 0.
 
-
-```python showLineNumbers
-# Acceder al primer elemento (índice 0)
+Acceder al primer elemento (índice 0)
+```python run env="datos" title="Acceder al primer elemento (índice 0)"
+# 
 primer_precio = precios[0]
 print("El primer precio es:", primer_precio)
 
@@ -45,9 +50,9 @@ print("El último precio es:", ultimo_precio)
 
 Podemos cambiar el valor de un elemento en una posición específica.
 
-
-```python showLineNumbers
-# Modificar el segundo precio (índice 1)
+Modificar el segundo precio (índice 1)
+```python run env="datos"
+# 
 precios[1] = 22.00
 print("Lista de precios modificada:", precios)
 ```
@@ -56,9 +61,9 @@ print("Lista de precios modificada:", precios)
 
 Usamos el método `.append()` para añadir un elemento al final de la lista.
 
-
-```python showLineNumbers
-# Añadir un nuevo precio
+Añadir un nuevo precio
+```python run env="datos"
+# 
 precios.append(8.99)
 print("Lista de precios con nuevo elemento:", precios)
 ```
@@ -67,9 +72,9 @@ print("Lista de precios con nuevo elemento:", precios)
 
 Podemos eliminar elementos por su valor con `.remove()` o por su índice con `del`.
 
-
-```python showLineNumbers
-# Eliminar un elemento por su valor (el primero que encuentre)
+Eliminar un elemento por su valor (el primero que encuentre)
+```python run env="datos"
+# 
 precios.remove(5.75)
 print("Lista después de eliminar 5.75:", precios)
 
@@ -83,7 +88,7 @@ print("Lista después de eliminar el tercer elemento por índice:", precios)
 Python tiene funciones incorporadas para realizar cálculos sencillos.
 
 
-```python showLineNumbers
+```python run
 numeros = [10, 20, 5, 15, 8, 30]
 
 # Suma de todos los números
@@ -107,20 +112,20 @@ promedio = suma_total / cantidad_elementos
 print("Promedio:", promedio)
 ```
 
-    Suma total: 88
-    Número máximo: 30
-    Número mínimo: 5
-    Cantidad de elementos: 6
-    Promedio: 14.666666666666666
-
 
 ## Diccionarios (Maps o Hashmaps)
 
 Un **diccionario** es una colección desordenada de pares `clave: valor`. Piensa en él como una agenda telefónica, donde el nombre de la persona es la clave y su número de teléfono es el valor. Las claves deben ser únicas.
 
+<PyEditor
+  env="diccionario"
+  packages={['pandas']}
+  setup
+/>
 
-```python showLineNumbers
-# Crear un diccionario de información de un producto
+Crear un diccionario de información de un producto
+```python run env="diccionario"
+# 
 producto = {
     "nombre": "Laptop",
     "marca": "TechCo",
@@ -137,7 +142,7 @@ print("Información del producto:", producto)
 Para obtener el valor asociado a una clave, usamos la clave entre corchetes `[]`.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Acceder al nombre del producto
 nombre_producto = producto["nombre"]
 print("Nombre del producto:", nombre_producto)
@@ -152,7 +157,7 @@ print("Precio del producto:", precio_producto)
 Podemos cambiar el valor asociado a una clave existente.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Cambiar el precio del producto"
 # Cambiar el precio del producto
 producto["precio"] = 1150
 print("Diccionario con precio modificado:", producto)
@@ -163,7 +168,7 @@ print("Diccionario con precio modificado:", producto)
 Para añadir un nuevo par, simplemente asignamos un valor a una nueva clave.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Añadir par clave-valor"
 # Añadir la categoría del producto
 producto["categoria"] = "Electrónica"
 print("Diccionario con nueva categoría:", producto)
@@ -174,7 +179,7 @@ print("Diccionario con nueva categoría:", producto)
 Usamos la palabra clave `del` para eliminar un par específico por su clave.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Eliminar un par clave-valor"
 # Eliminar la clave 'en_stock'
 del producto["en_stock"]
 print("Diccionario después de eliminar 'en_stock':", producto)
@@ -189,7 +194,7 @@ Es importante verificar si una clave ya está presente en el diccionario antes d
 El operador `in` devuelve `True` si la clave existe y `False` en caso contrario. Es la forma más idiomática y clara en Python.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Verificar clave con 'in'"
 # Definimos un diccionario de ejemplo
 mi_diccionario = {"nombre": "Ana", "edad": 30, "ciudad": "Madrid"}
 print("Diccionario inicial:", mi_diccionario)
@@ -216,7 +221,7 @@ else:
 El método `.get(clave, valor_por_defecto)` devuelve el valor de la clave si existe, o un `valor_por_defecto` si no existe (por defecto, `None`). Puedes usar esto para comprobar la existencia y, opcionalmente, asignar un valor predeterminado si la clave no está presente.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Verificar clave con 'get'"
 # Definimos otro diccionario de ejemplo
 animal = {"especie": "Perro", "raza": "Labrador"}
 print("Diccionario inicial:", animal)
@@ -247,7 +252,7 @@ Cuándo preferir in:
 Solo necesitas saber si la clave existe: Si tu único objetivo es verificar la presencia de una clave en el diccionario (es decir, quieres True o False), el operador in es la forma más directa, legible y pythonica. Es ideal para construir lógica condicional (if 'clave' in diccionario:).
 
 
-```python showLineNumbers
+```python run
 mi_dic = {'a': 1, 'b': 2}
 if 'a' in mi_dic:
     print("La clave 'a' existe.") # Solo me importa si existe
@@ -258,7 +263,7 @@ Cuándo preferir .get():
 Necesitas el valor de la clave Y quieres un valor por defecto si no existe: Si además de verificar la existencia, quieres obtener el valor asociado a la clave y proporcionar un valor alternativo si la clave no está presente, .get() es la opción perfecta. Esto te ayuda a evitar KeyError y a manejar casos donde la clave podría faltar de forma elegante.
 
 
-```python showLineNumbers
+```python run
 mi_dic = {'a': 1, 'b': 2}
 
 valor_c = mi_dic.get('c', 0) # Si 'c' no existe, devuelve 0 en lugar de un error
@@ -280,7 +285,7 @@ Para recorrer tanto las claves como los valores de un diccionario al mismo tiemp
 El método `.items()` devuelve una vista de los pares `(clave, valor)` del diccionario, lo que te permite desempaquetar cada par directamente en dos variables dentro del bucle.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Recorrer claves-valor"
 # Usaremos nuestro diccionario 'producto' como ejemplo
 # Recordemos su estado actual:
 print("Diccionario 'producto' actual:", producto)
@@ -305,7 +310,7 @@ for k, v in mi_diccionario.items():
 - **Acceder valores con claves**: Puedes recorrer las claves y luego acceder a los valores usando `diccionario[clave]`, pero `.items()` es más eficiente si necesitas ambos.
 
 
-```python showLineNumbers
+```python run env="diccionario" title="Recorrer un diccionario"
 # Recorrer solo claves
 print("\n--- Solo claves de 'producto' ---")
 for clave in producto:
@@ -326,7 +331,7 @@ Como mencionamos, los diccionarios en sí mismos no están intrínsecamente 'ord
 Para ordenar un diccionario por sus claves, puedes usar `sorted()` directamente sobre el diccionario. Por defecto, `sorted()` ordenará las claves en orden ascendente (alfabético para cadenas, numérico para números).
 
 
-```python showLineNumbers
+```python run title="Ordenar un diccionario por claves"
 mi_diccionario = {"nombre": "Ana", "edad": 31, "ciudad": "Madrid", "pais": "España"}
 
 print("Diccionario original:", mi_diccionario)
@@ -343,6 +348,7 @@ for clave in claves_ordenadas:
 # O, de forma más directa, obtener una lista de tuplas (clave, valor) ordenada por clave
 diccionario_ordenado_por_clave_items = sorted(mi_diccionario.items())
 print("\nLista de tuplas (clave, valor) ordenada por clave:", diccionario_ordenado_por_clave_items)
+
 ```
 
 #### 2. Ordenar por Valores
@@ -350,7 +356,7 @@ print("\nLista de tuplas (clave, valor) ordenada por clave:", diccionario_ordena
 Para ordenar un diccionario por sus valores, necesitas indicarle a `sorted()` qué parte de cada par `(clave, valor)` debe usar para la comparación. Esto se hace con el argumento `key` y una función `lambda`.
 
 
-```python showLineNumbers
+```python run  env="diccionario" title="Ordenar por valores"
 diccionario_productos = {
     "Manzanas": 1.20,
     "Plátanos": 0.85,
@@ -378,7 +384,7 @@ En ambos casos, el resultado es una **lista de tuplas `(clave, valor)`**, no un 
 Como mencionamos, `sorted()` devuelve una lista de tuplas. Si deseas un diccionario que mantenga este nuevo orden (a partir de Python 3.7, los diccionarios conservan el orden de inserción), puedes reconstruirlo fácilmente.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Tomaremos la lista de tuplas que ordenamos por precio ascendente
 print("Lista de tuplas ordenada por precio (ascendente):", productos_ordenados_por_valor)
 
@@ -400,7 +406,7 @@ Cuando queremos seleccionar solo algunos pares `clave: valor` de un diccionario 
 Las comprensiones de diccionario son una forma concisa y elegante de construir nuevos diccionarios a partir de iterables (como otro diccionario o una lista), aplicando transformaciones y/o filtros.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Usaremos el diccionario de productos como ejemplo
 print("Diccionario de productos original:", diccionario_productos)
 
@@ -420,7 +426,7 @@ print("\nProductos cuyo nombre contiene 'a':", productos_con_a)
 Esta es una forma más explícita de lograr el mismo resultado, especialmente útil si la lógica de filtrado es más compleja o si estás empezando con las comprensiones.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Volvemos a usar el diccionario de productos
 print("Diccionario de productos original:", diccionario_productos)
 
@@ -438,6 +444,7 @@ for clave, valor in diccionario_productos.items():
         productos_no_m[clave] = valor
 
 print("\nProductos que no empiezan por 'M':", productos_no_m)
+
 ```
 
 ### Filtrar elementos de un diccionario
@@ -447,7 +454,7 @@ Para aplicar varias condiciones al filtrar un diccionario, usamos los operadores
 #### 1. Usando Comprensión de Diccionario con múltiples condiciones
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Usaremos el diccionario de productos como ejemplo
 print("Diccionario de productos original:", diccionario_productos)
 
@@ -466,12 +473,13 @@ productos_filtrados_or = {
     if valor < 1.00 or clave.startswith('P')
 }
 print("\nProductos con precio < 1.00 O que empiezan por 'P':", productos_filtrados_or)
+
 ```
 
 #### 2. Usando un bucle `for` y una sentencia `if` con múltiples condiciones
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Volvemos a usar el diccionario de productos
 print("Diccionario de productos original:", diccionario_productos)
 
@@ -490,6 +498,7 @@ for clave, valor in diccionario_productos.items():
         productos_especificos[clave] = valor
 
 print("\nProductos que no son 'Manzanas' y precio < 1.50 (bucle for):", productos_especificos)
+
 ```
 
 ### Diccionarios Anidados
@@ -497,7 +506,7 @@ print("\nProductos que no son 'Manzanas' y precio < 1.50 (bucle for):", producto
 Un **diccionario anidado** es un diccionario donde el valor de una o más de sus claves es, a su vez, otro diccionario. Esto nos permite representar estructuras de datos más complejas, como registros con subcategorías o bases de datos simples.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Ejemplo de un diccionario anidado: Información de diferentes usuarios
 usuarios = {
     "ana_perez": {
@@ -527,6 +536,7 @@ print("Diccionario de usuarios anidado:")
 # Para una mejor visualización, puedes usar json.dumps
 import json
 print(json.dumps(usuarios, indent=4))
+
 ```
 
 #### Acceder a elementos en diccionarios anidados
@@ -534,7 +544,7 @@ print(json.dumps(usuarios, indent=4))
 Para acceder a un valor dentro de un diccionario anidado, simplemente encadenas las claves, una tras otra, como si estuvieras 'navegando' por la estructura.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Acceder al nombre de Ana
 nombre_ana = usuarios["ana_perez"]["nombre"]
 print(f"Nombre de Ana: {nombre_ana}")
@@ -561,7 +571,7 @@ print(f"Nuevos intereses de Juan: {usuarios['juan_garcia']['intereses']}")
 Para eliminar una clave de un diccionario anidado, primero debes acceder al diccionario interno que contiene la clave que quieres borrar. Una vez que tengas una referencia a ese diccionario interno, puedes usar la palabra clave `del` de la misma manera que lo harías con un diccionario simple.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Recordemos la estructura actual de nuestro diccionario 'usuarios'
 print("Diccionario 'usuarios' antes de la eliminación:")
 import json
@@ -589,7 +599,7 @@ print(json.dumps(usuarios, indent=4))
 Para añadir una nueva clave (por ejemplo, 'email') a un usuario existente, como 'ana_perez', simplemente accedes a su diccionario y le asignas un valor a la nueva clave. Python creará automáticamente la clave si no existe.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 # Recordemos el estado actual del diccionario 'usuarios'
 print("Diccionario 'usuarios' antes de añadir la nueva clave:")
 import json
@@ -610,7 +620,7 @@ print(json.dumps(usuarios, indent=4))
 Para convertir un diccionario anidado donde las claves de nivel superior representan entidades (en este caso, usuarios) y los valores son diccionarios con atributos de esas entidades, `pandas.DataFrame.from_dict()` con el argumento `orient='index'` es la forma más eficiente. Esto creará un DataFrame donde cada usuario es una fila y sus atributos son columnas.
 
 
-```python showLineNumbers
+```python run env="diccionario"
 import pandas as pd
 
 # El diccionario 'usuarios' ya está definido y modificado de pasos anteriores

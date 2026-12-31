@@ -19,7 +19,7 @@ Las tuplas y las listas son ambas colecciones ordenadas de elementos en Python. 
 *   Son ideales para colecciones de elementos que necesitan ser modificadas con frecuencia.
 
 
-```python
+```python run
 # Ejemplo de Lista (Mutable)
 mi_lista = [1, 2, 3, 'manzana', True]
 print(f"Lista original: {mi_lista}")
@@ -44,7 +44,7 @@ print(f"Lista después de eliminar un elemento: {mi_lista}")
 *   Son ideales para colecciones de elementos que no deben cambiar, como coordenadas geográficas, fechas, o cuando una función devuelve un conjunto fijo de resultados.
 
 
-```python
+```python run
 # Ejemplo de Tupla (Inmutable)
 mi_tupla = (1, 2, 3, 'pera', False)
 print(f"Tupla original: {mi_tupla}")
@@ -67,7 +67,7 @@ print(f"Nueva tupla creada a partir de la anterior: {mi_nueva_tupla}")
 ```
 **Ejemplos:**
 
-```python showLineNumbers
+```python run
 # Ejemplo 1: Crear una tupla simple
 tupla1 = (1, 2, 3)
 print("Ejemplo 1:", tupla1)
@@ -175,9 +175,10 @@ En resumen, la elección entre una lista y una tupla depende de si necesitas que
 
 Python facilita la conversión entre estas dos estructuras de datos usando las funciones `list()` y `tuple()`.
 
+Convertir una tupla en una lista
 
-```python
-# Convertir una tupla en una lista
+```python run
+# 
 mi_tupla_original = (10, 20, 30, 'texto')
 lista_desde_tupla = list(mi_tupla_original)
 
@@ -189,11 +190,10 @@ lista_desde_tupla.append(40)
 print(f"Lista modificada: {lista_desde_tupla}")
 ```
 
----
 
-
-```python
-# Convertir una lista en una tupla
+Convertir una lista en una tupla
+```python run
+# 
 mi_lista_original = [100, 'abc', False]
 tupla_desde_lista = tuple(mi_lista_original)
 
@@ -266,7 +266,7 @@ Los objetos hashable son fundamentales para dos tipos de estructuras de datos en
 - Claves de Diccionarios (dict): Las claves de un diccionario deben ser objetos hashable. Cuando creas un diccionario, Python usa el valor hash de las claves para almacenarlas y luego recuperarlas rápidamente. Si una clave no fuera hashable (como una lista), no podría usarse de manera eficiente como clave.
 
 
-```python
+```python run
 # Esto es válido: la tupla es hashable
 mi_diccionario = {
     (1, 2): 'Coordenada A',
@@ -284,7 +284,7 @@ print(mi_diccionario[(1, 2)])
 - Elementos de Conjuntos (set): Los conjuntos son colecciones de elementos únicos y no ordenados. Para garantizar la unicidad y para su funcionamiento interno, todos los elementos de un conjunto deben ser objetos hashable.
 
 
-```python
+```python run
 # Esto es válido: la tupla es hashable
 mi_conjunto = {
     (1, 2),
@@ -310,7 +310,7 @@ Que una tupla sea 'hashable' significa que es inmutable y, por lo tanto, Python 
 Como mencionamos, la inmutabilidad de las tuplas les permite ser usadas como elementos de conjuntos o claves de diccionarios. Esto no sería posible con las listas.
 
 
-```python
+```python run
 # Definimos algunas tuplas que representarán, por ejemplo, puntos en un plano (x, y)
 punto1 = (1, 2)
 punto2 = (3, 4)

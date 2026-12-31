@@ -4,6 +4,9 @@ title: "Datos y estructuras"
 sidebar_label: "🖥️ Datos y estructuras"
 ---
 
+<script type="text/javascript">
+await pyodide.loadPackage("pytz")
+</script>
 :::info[🖥️ Código:]
 [![](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1S3lUwphZRBF6mobRPb_fym7AZ2AbNjcB)
 :::
@@ -24,7 +27,7 @@ En Python, los datos se representan mediante **objetos**, y los nombres (lo que 
 **Obtener el tipo de variable**
 
 Usando la función type() obtenemos el tipo de cualquier variable:
-```python
+```python run
 x = 25
 print (type(x))
 ```
@@ -99,9 +102,8 @@ Manejo de fechas y horas en Python
 
 Python ofrece el módulo **datetime** para trabajar con fechas y horas.
 
-```python showLineNumbers
+```python run
 from datetime import datetime, date, time, timedelta
-import pytz
 
 # Ejemplo 1: Obtener la fecha y hora actual
 ahora = datetime.now()
@@ -168,7 +170,7 @@ else:
 | **`complex`** | Basado en `float` | No soportan comparaciones de orden (ej. `<` o `>`). |
 
 **Ejemplos de código:**
-```python
+```python run
 print('--- Python Data Types Example ---')
 
 # 1. Numeric Types: int, float, complex
@@ -176,23 +178,25 @@ print('--- Python Data Types Example ---')
 int_var = 10
 print(f"Integer: {int_var}, Type: {type(int_var)}")
 ```
+Float
 
-
-```python
+```python run
 # Float
 float_var = 10.5
 print(f"Float: {float_var}, Type: {type(float_var)}")
 ```
+Complejo
 
-
-```python
+```python run
 # Complejo (opcional, menos comun para iniciados)
 complex_var = 1 + 2j
 print(f"Complex: {complex_var}, Type: {type(complex_var)}")
 
 print('\n')
 ```
-```python
+Boolean
+
+```python run
 # 2. Boolean Type: bool
 bool_true = True
 bool_false = False
@@ -202,34 +206,37 @@ print(f"Boolean False: {bool_false}, Type: {type(bool_false)}")
 print('\n')
 ```
 
-```python
-# 3. Tipos de secuencia: str, list, tuple
+Tipos de secuencia: str, list, tuple
+```python run
 # String
 str_var = "Hello Python!"
 print(f"String: '{str_var}', Type: {type(str_var)}")
 ```
-```python
-# List (mutable ordenada secuencia)
+List (mutable ordenada secuencia)
+```python run
+# 
 list_var = [1, 2, 'three', 4.0]
 print(f"List: {list_var}, Type: {type(list_var)}")
 ```
-
-```python
-# Tuple (immutable ordenda secuencia)
+Tupla (immutable ordenda secuencia)
+```python run
+# 
 tuple_var = (10, 20, 'thirty')
 print(f"Tuple: {tuple_var}, Type: {type(tuple_var)}")
 
 print('\n')
 ```
-```python
-# 4. Set Type: set (coleccion desordenada de itemes únicos)
+Set Type: set (coleccion desordenada de itemes únicos)
+```python run
+# 
 set_var = {1, 2, 3, 2, 1}
 print(f"Set: {set_var}, Type: {type(set_var)}")
 
 print('\n')
 ```
-```python
-# 5. Mapping Type: dict (coleccion desordenada de pares clave-valor)
+Mapa: dict (coleccion desordenada de pares clave-valor)
+```python run
+#
 dict_var = {'name': 'Alice', 'age': 30, 'city': 'New York'}
 print(f"Dictionary: {dict_var}, Type: {type(dict_var)}")
 ```
@@ -254,7 +261,7 @@ Además, tanto las listas como los conjuntos son mutables, lo que significa que 
 
 Las **matrices** en Python suelen representarse como listas de listas, ya que Python no tiene un tipo de dato específico para matrices en su núcleo. Sin embargo, existen librerías como `numpy` que facilitan el trabajo con matrices.
 
-```python showLineNumbers
+```python run
 import numpy as np
 
 # Ejemplo 1: Crear una matriz 2x2 como lista de listas
@@ -312,7 +319,7 @@ Un diccionario en Python es una estructura de datos que almacena pares de clave-
 
 Permite acceder, modificar y eliminar valores asociados a una clave única.
 
-```python showLineNumbers
+```python run
 # Crear un diccionario simple y acceder a un valor
 persona = {"nombre": "Carlos", "edad": 32, "ciudad": "Madrid"}
 print("Ejemplo 1:", persona["nombre"])  # Salida: Carlos
@@ -326,18 +333,10 @@ print("Ejemplo 2:", persona)
 for clave, valor in persona.items():
     print(f"Ejemplo 3: {clave} -> {valor}")
 ```
-```text
-Resultado:
-Ejemplo 1: Carlos
-Ejemplo 2: {'nombre': 'Carlos', 'edad': 33, 'ciudad': 'Madrid', 'profesion': 'Ingeniero'}
-Ejemplo 3: nombre -> Carlos
-Ejemplo 3: edad -> 33
-Ejemplo 3: ciudad -> Madrid
-Ejemplo 3: profesion -> Ingeniero
-```
 
-```python
-# Ejemplo 1: Crear un diccionario y acceder a valores
+Ejemplo 1: Crear un diccionario y acceder a valores
+```python run
+# 
 dic = {"a": 1, "b": 2, "c": 3}
 print("Ejemplo 1:", dic["a"])  # Salida: 1
 
@@ -377,27 +376,7 @@ alumnos = {
 for nombre, datos in alumnos.items():
     print(f"Ejemplo 7: {nombre} -> Edad: {datos['edad']}, Nota: {datos['nota']}")
 ```
-```
-Resultado:
-Ejemplo 1: 1
-Ejemplo 2: {'a': 10, 'b': 2, 'c': 3, 'd': 4}
-Ejemplo 3 - keys(): ['a', 'b', 'c', 'd']
-Ejemplo 3 - values(): [10, 2, 3, 4]
-Ejemplo 3 - items(): [('a', 10), ('b', 2), ('c', 3), ('d', 4)]
-Ejemplo 3 - get(): 2
-Ejemplo 3 - pop(): 3
-Ejemplo 3 - after pop: {'a': 10, 'b': 2, 'd': 4}
-Ejemplo 4 - clave: a valor: 10
-Ejemplo 4 - clave: b valor: 2
-Ejemplo 4 - clave: d valor: 4
-Ejemplo 4 - clave: a valor: 10
-Ejemplo 4 - clave: b valor: 2
-Ejemplo 4 - clave: d valor: 4
-Ejemplo 5: 'b' está en el diccionario
-Ejemplo 6: {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
-Ejemplo 7: Ana -> Edad: 20, Nota: 9.5
-Ejemplo 7: Luis -> Edad: 22, Nota: 8.7
-```
+
 
 ## Limitaciones de Float en cálculos científicos
 El tipo `float` en Python, que sigue el estándar **IEEE 754 de doble precisión** (64 bits), presenta limitaciones fundamentales para el cálculo científico debido a su naturaleza binaria y finita. Estas limitaciones pueden comprometer la exactitud de los resultados si no se manejan con precaución.
